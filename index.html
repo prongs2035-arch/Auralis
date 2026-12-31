@@ -7,68 +7,75 @@
 
 
 <style>
-:root{--bg:#f4f5f7;--panel:#ffffff;--panel2:#f7f8fa;--ink:#18212f;--muted:#647184;--accent:#244b78;--cyan:#356b8c;--line:#dce2e8;--danger:#a33d4b}
+:root{color-scheme:light;--paper:#f6f7f8;--white:#fff;--ink:#172536;--muted:#657487;--navy:#173b5b;--blue:#315f83;--line:#dce3e9;--soft:#edf2f5;--success:#28634d;--danger:#9d3541}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit}
-button{cursor:pointer;border:1px solid var(--accent);border-radius:8px;padding:11px 16px;background:var(--accent);color:#fff;font-weight:650}
-button.secondary{background:#fff;color:var(--accent);border:1px solid #cbd5df}
+button{cursor:pointer;border:1px solid var(--navy);border-radius:7px;padding:11px 17px;background:var(--navy);color:#fff;font-weight:650;transition:background .18s,border-color .18s,transform .18s}
+button:hover{background:#244e70;border-color:#244e70}
+button:active{transform:translateY(1px)}
+button.secondary{background:#fff;color:var(--navy);border:1px solid #cbd6df}
+button.secondary:hover{background:var(--soft)}
 button:disabled{opacity:.55;cursor:not-allowed}
-.wrap{max-width:1080px;margin:auto;padding:28px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:34px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.brand{font-size:22px;font-weight:800;letter-spacing:1.5px;color:#183653}
-.brand span{color:#47728f}
-.tag{color:var(--muted);font-size:12px;letter-spacing:.04em}
-.hero{max-width:700px;margin:52px auto 32px;text-align:center}
-.hero h1{font-size:clamp(32px,5.5vw,52px);line-height:1.12;letter-spacing:-.035em;margin:14px 0;color:#17283a}
-.grad{color:#356b8c}
-.hero p{color:var(--muted);font-size:17px;max-width:590px;margin:0 auto}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 8px 28px rgba(24,42,61,.05)}
-.auth{max-width:440px;margin:20px auto}
-.tabs{display:flex;gap:8px;margin-bottom:18px}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px;padding:0 0 19px;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:780;letter-spacing:2.2px;color:var(--navy)}
+.brand span{font-weight:450;color:#68849a}
+.tag{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.hero{max-width:760px;margin:66px auto 38px;text-align:center}
+.hero .tag{font-weight:700;color:var(--blue)}
+.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.12;letter-spacing:-.045em;font-weight:690;margin:17px 0 18px;color:#162a3d}
+.grad{color:var(--blue)}
+.hero p{color:#5f6f80;font-size:17px;max-width:610px;margin:0 auto;line-height:1.75}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:27px;box-shadow:0 5px 22px rgba(25,48,69,.035)}
+.auth{max-width:450px;margin:22px auto 0}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
 .tabs button{flex:1}
-.field{display:grid;gap:6px;margin:12px 0}
-.field label{color:var(--muted);font-size:13px;font-weight:600}
-.field input,.field select{width:100%;padding:12px;border:1px solid #cbd5df;border-radius:8px;background:#fff;color:var(--ink)}
-.field input:focus{outline:2px solid #9bb8ce;outline-offset:1px}
+.field{display:grid;gap:7px;margin:14px 0}
+.field label{color:#4e6072;font-size:13px;font-weight:650}
+.field input,.field select{width:100%;padding:12px 13px;border:1px solid #cbd6df;border-radius:7px;background:#fff;color:var(--ink);min-height:46px}
+.field input:focus,.field select:focus{outline:3px solid rgba(67,112,146,.16);border-color:#6486a0}
 .wide{width:100%;margin-top:10px}
 .muted{color:var(--muted)}
 .hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stat{padding:18px;border-radius:12px;background:#fff;border:1px solid var(--line)}
-.stat strong{display:block;font-size:25px;color:#1d3b59}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{padding:18px 19px;border-radius:9px;background:#fff;border:1px solid var(--line)}
+.stat strong{display:block;font-size:25px;line-height:1.3;color:var(--navy);font-weight:680;margin-top:4px}
 .section{margin:22px 0}
-.section h2{margin:0 0 12px;font-size:20px;color:#20364c}
-.upload{border:1px dashed #9aabba;border-radius:12px;padding:25px;text-align:center;background:#fafbfc}
-.upload input{max-width:100%;margin:12px}
-.doc{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.section h2{margin:0 0 13px;font-size:19px;letter-spacing:-.015em;color:#1d354b}
+.section h3{font-size:15px;color:#29445c;margin:22px 0 10px}
+.upload{border:1px dashed #aab9c6;border-radius:9px;padding:30px 20px;text-align:center;background:#fafbfc}
+.upload p{margin:0;color:#526477}
+.upload input{max-width:100%;margin:16px auto;display:block}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
 .doc:last-child{border:0}
-.docname{font-weight:650;overflow-wrap:anywhere}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.reader{white-space:pre-wrap;max-height:360px;overflow:auto;background:#f7f9fb;border:1px solid var(--line);padding:18px;border-radius:10px;color:#263648}
-.notice{padding:12px 14px;border-radius:9px;background:#eaf3f5;color:#24566a;margin:12px 0}
-.error{background:#faecee;color:#842e3a}
-.tablewrap{overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--muted)}
-.foot{text-align:center;color:var(--muted);padding:40px 0 15px;font-size:12px}
-@media(max-width:720px){.wrap{padding:16px}.grid{grid-template-columns:1fr 1fr}.top{margin-bottom:18px}.hero{margin:38px auto 25px}.doc{align-items:flex-start;flex-direction:column}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.panel{padding:18px}}
+.docname{font-weight:650;overflow-wrap:anywhere;color:#20374b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.reader{white-space:pre-wrap;max-height:420px;overflow:auto;background:#f8fafb;border:1px solid var(--line);padding:20px;border-radius:8px;color:#26394b;line-height:1.8}
+.notice{padding:12px 14px;border-radius:7px;background:#edf4f6;color:#28566b;margin:13px 0;font-size:14px}
+.error{background:#faeff0;color:#842f3a}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:#526477;background:#f7f9fa;font-weight:650}
+.foot{text-align:center;color:#7a8794;padding:42px 0 16px;font-size:12px}
+@media(max-width:720px){.wrap{padding:18px 16px}.grid{grid-template-columns:1fr 1fr}.top{margin-bottom:18px}.hero{margin:43px auto 27px}.hero p{font-size:15px}.panel{padding:20px}.doc{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.panel{padding:17px}.hero h1{font-size:35px}}
 </style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
 </head>
 <body><div class="wrap">
-<header class="top"><div><div class="brand">AURA<span>LIS</span></div><div class="tag">Vos documents prennent la parole.</div></div><div id="topActions" class="hidden"><button class="secondary" id="logoutBtn">Déconnexion</button></div></header>
-<main id="authView"><section class="hero"><div class="tag">LECTURE • APPRENTISSAGE • ACCESSIBILITÉ</div><h1>Écoutez vos documents.<br><span class="grad">Apprenez autrement.</span></h1><p>Transformez vos fichiers en une expérience de lecture audio, directement depuis votre navigateur.</p></section>
+<header class="top"><div><div class="brand">AURA<span>LIS</span></div><div class="tag">La lecture, à votre rythme.</div></div><div id="topActions" class="hidden"><button class="secondary" id="logoutBtn">Déconnexion</button></div></header>
+<main id="authView"><section class="hero"><div class="tag">VOTRE ESPACE DE LECTURE NUMÉRIQUE</div><h1>Écoutez vos documents.<br><span class="grad">Apprenez autrement.</span></h1><p>Importez un document, retrouvez son contenu et écoutez-le avec la voix disponible sur votre appareil. Un espace simple, pensé pour lire et apprendre avec plus de liberté.</p></section>
 <section class="panel auth"><div class="tabs"><button id="loginTab">Connexion</button><button class="secondary" id="signupTab">Créer un compte</button></div><form id="authForm"><div id="nameField" class="field hidden"><label>Nom complet</label><input id="fullName" autocomplete="name"></div><div class="field"><label>Adresse e-mail</label><input id="email" type="email" required autocomplete="email"></div><div class="field"><label>Mot de passe</label><input id="password" type="password" required minlength="8" autocomplete="current-password"></div><button class="wide" id="authSubmit">Se connecter</button></form><button class="secondary wide" id="resetBtn">Mot de passe oublié ?</button><div id="authMsg" aria-live="polite"></div><p class="muted" style="font-size:12px">En créant un compte, vous démarrez un essai gratuit de 4 jours. Abonnement prévu : 1 500 FCFA/mois. Le paiement en ligne sera activé après intégration du prestataire.</p></section></main>
 <main id="appView" class="hidden"><div class="section"><h1 id="welcome">Bienvenue</h1><p class="muted">Votre espace de lecture AURALIS.</p></div><div class="grid"><div class="stat"><span class="muted">Documents</span><strong id="docCount">0</strong></div><div class="stat"><span class="muted">Abonnement</span><strong id="subStatus">—</strong></div><div class="stat"><span class="muted">Compte</span><strong id="accountType">Standard</strong></div></div>
 <section class="section panel"><h2>Ajouter un document</h2><div class="upload"><p>Choisissez un fichier PDF, Word ou texte (TXT), jusqu'à 50 Mo.</p><input id="fileInput" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><div><button id="uploadBtn">Importer le document</button></div><div id="uploadMsg" aria-live="polite"></div></div></section>
 <section class="section panel"><h2>Ma bibliothèque</h2><div id="documents"><p class="muted">Chargement…</p></div></section>
 <section id="readerSection" class="section panel hidden"><h2 id="readerTitle">Lecteur</h2><div class="actions" style="margin-bottom:12px"><button id="playBtn">▶ Écouter</button><button class="secondary" id="pauseBtn">Pause</button><button class="secondary" id="stopBtn">Arrêter</button><label class="muted">Vitesse <select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label></div><div id="readerText" class="reader"></div><p class="muted" style="font-size:12px">La lecture utilise la voix disponible sur votre appareil. La génération et le téléchargement de fichiers audio MP3 nécessitent encore l'intégration d'un service vocal.</p></section>
 <section id="adminSection" class="section panel hidden"><h2>Administration AURALIS</h2><p class="muted">Vue réservée au compte administrateur autorisé.</p><div class="grid"><div class="stat"><span class="muted">Utilisateurs</span><strong id="adminUsers">—</strong></div><div class="stat"><span class="muted">Abonnements</span><strong id="adminSubs">—</strong></div><div class="stat"><span class="muted">Paiements réussis</span><strong id="adminPayments">—</strong></div></div><h3>Utilisateurs</h3><div class="tablewrap"><table><thead><tr><th>E-mail / ID</th><th>Nom</th><th>Pays</th><th>Inscription</th></tr></thead><tbody id="usersRows"></tbody></table></div><h3>Abonnements</h3><div class="tablewrap"><table><thead><tr><th>Utilisateur</th><th>Statut</th><th>Fin d'essai</th><th>Fin période</th></tr></thead><tbody id="subsRows"></tbody></table></div><h3>Paiements</h3><div class="tablewrap"><table><thead><tr><th>Référence</th><th>Montant</th><th>Statut</th><th>Date</th></tr></thead><tbody id="paymentsRows"></tbody></table></div><div id="adminMsg" class="muted"></div></section>
-</main><footer class="foot">AURALIS · Lecture de documents · Français / English</footer></div>
+</main><footer class="foot">AURALIS · Espace de lecture numérique · Français / English</footer></div>
 
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
